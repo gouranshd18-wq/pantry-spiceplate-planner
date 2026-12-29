@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project structure
+- Food and recipe data lives in `src/lib/foods.ts`; matching and day-plan rules in `src/lib/planner.ts` (pure, tested in `src/test/planner.test.ts`). Why: UI stays free of diet logic.
+- Saved visitor data goes only through `src/lib/pantry-storage.ts`. Why: one place to swap browser storage for a database later.
+- App images are CDN assets referenced by `src/assets/*.asset.json` pointers. Why: keeps media out of the repo.
